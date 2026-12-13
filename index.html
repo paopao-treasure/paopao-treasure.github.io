@@ -254,6 +254,7 @@ try{if(new URLSearchParams(location.search).get('night')==='1')n=true}catch(e){}
 })();
 </script>
 <script src="./data.js"></script>
+<script src="./gate.js"></script>
 <script>
 (function(){
   var ALL = window.RESOURCE_ROWS || [];
@@ -335,7 +336,12 @@ try{if(new URLSearchParams(location.search).get('night')==='1')n=true}catch(e){}
     }
     listBox.innerHTML=cur.slice(0,shown).map(function(t){return cardHTML(t,gmap[t])}).join('');
     listBox.querySelectorAll('.rbtn.copy').forEach(function(b){
-      b.onclick=function(){copyText(b.dataset.txt)};
+      b.onclick=function(){window.ppGate(function(){copyText(b.dataset.txt)})};
+    });
+    listBox.querySelectorAll('.rbtn.open').forEach(function(a){
+      a.addEventListener('click',function(e){
+        if(!window.ppIsUnlocked()){e.preventDefault();var href=a.getAttribute('href');window.ppGate(function(){window.open(href,'_blank')});}
+      });
     });
     var rest=cur.length-shown;
     if(rest>0){moreBtn.style.display='block';moreBtn.textContent='加载更多（还有 '+rest+' 个资源）'}
