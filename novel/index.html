@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>泡泡的宝藏基地 · 在线小说</title>
+<style>
+/* 返回首页 */
+.homebar{max-width:900px;margin:0 auto;padding:14px 14px 0}
+.homebar a{display:inline-flex;align-items:center;gap:6px;color:var(--sub);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card)}
+.homebar a:hover{color:var(--txt)}
+body.night .homebar a{color:var(--sub)}
+
+:root{--bg:#fff5f8;--card:#ffffff;--txt:#4a3040;--sub:#a07d8f;--line:#f3d6e3;--accent:#ff7eb6;--accent2:#ff9ec4;--gold:#e8954a;--shadow:0 2px 12px rgba(233,163,196,.25)}
+body.night{--bg:#1a1419;--card:#241c22;--txt:#e8d8e0;--sub:#9c8290;--line:#3a2b34;--accent:#ff8fbe;--accent2:#ff9ec4;--gold:#f5c451;--shadow:none}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;transition:background .2s}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 40px}
+header{padding:26px 0 14px;text-align:center}
+header h1{font-size:21px;font-weight:800}
+header .sub{color:var(--sub);font-size:13px;margin-top:6px}
+.bar{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.btn{border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;background:var(--card);color:var(--txt);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.btn.add{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn:active{opacity:.8}
+.sect-title{font-size:14px;color:var(--sub);margin:18px 2px 10px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.book{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--shadow);border:1px solid var(--line);cursor:pointer;position:relative;transition:transform .15s}
+.book:active{transform:scale(.97)}
+.book .cover{height:96px;border-radius:10px;background:linear-gradient(135deg,#ff9ec4,#ffc0d9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;margin-bottom:10px}
+.book:nth-child(4n+2) .cover{background:linear-gradient(135deg,#ffa9c8,#ffd0a8)}
+.book:nth-child(4n+3) .cover{background:linear-gradient(135deg,#f7a8d0,#c8a8ff)}
+.book:nth-child(4n+4) .cover{background:linear-gradient(135deg,#ff8fb8,#ffb3c8)}
+.book .t{font-size:14px;font-weight:700;line-height:1.4;height:2.8em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.book .a{font-size:12px;color:var(--sub);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book .prog{font-size:11px;color:var(--accent2);margin-top:6px}
+.book .del{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.4);color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-size:13px;cursor:pointer;display:none}
+.book.custom .del{display:block}
+.empty{text-align:center;color:var(--sub);padding:30px;font-size:13px}
+/* 阅读器 */
+.reader{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column}
+.reader.show{display:flex}
+.rtop{height:50px;flex:0 0 auto;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:2px;padding:0 8px}
+.rtop .bt{flex:0 0 auto;min-width:36px;height:38px;border:none;background:transparent;color:var(--txt);font-size:17px;border-radius:8px;cursor:pointer}
+.rtop .bt:active{background:var(--line)}
+.rtop .tb{flex:1;min-width:0;text-align:center}
+.rtop .tb .b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtop .tb .c{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rfont{position:absolute;top:50px;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);display:none;align-items:center;gap:10px;padding:10px 16px;z-index:2;font-size:14px}
+.rfont.show{display:flex}
+.rfont button{border:1px solid var(--line);background:var(--bg);color:var(--txt);border-radius:8px;padding:6px 12px;cursor:pointer}
+.rfont .sp{flex:1}
+.rbody{flex:1;overflow-y:auto;padding:66px 20px 80px;max-width:720px;width:100%;margin:0 auto;font-size:19px;line-height:2.0;letter-spacing:.3px}
+.rbody .ct{font-size:1.15em;font-weight:700;margin:0 0 22px}
+.rbody p{margin:0 0 1em;text-indent:2em}
+.rbottom{height:56px;flex:0 0 auto;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
+.rbottom .nav{flex:0 0 auto;border:none;background:transparent;color:var(--accent2);font-size:14px;font-weight:600;padding:14px 18px;cursor:pointer}
+.rbottom .nav:disabled{color:var(--sub);opacity:.5}
+.rbottom .pg{flex:1;text-align:center;font-size:12px;color:var(--sub)}
+/* 抽屉/弹层 */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.mask.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:360px;background:var(--card);z-index:61;transform:translateX(-100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.show{transform:translateX(0)}
+.drawer .h{padding:18px;border-bottom:1px solid var(--line);font-weight:700;display:flex;justify-content:space-between}
+.drawer .h button{border:none;background:transparent;color:var(--sub);font-size:20px}
+.drawer .lst{flex:1;overflow-y:auto}
+.drawer .it{padding:13px 18px;font-size:14px;border-bottom:1px solid var(--line);cursor:pointer}
+.drawer .it.on{color:var(--accent2);font-weight:700;background:var(--bg)}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(10px);background:rgba(0,0,0,.82);color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;opacity:0;transition:.2s;z-index:99;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* 添加弹窗 */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.mbox{background:var(--card);border-radius:18px;padding:24px;width:100%;max-width:420px}
+.mbox h3{font-size:17px;margin-bottom:8px}
+.mbox p{font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:16px}
+.mbox label{display:block;border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--sub);font-size:14px;cursor:pointer}
+.mbox label:active{border-color:var(--accent2)}
+.mbox .row{display:flex;gap:10px;margin-top:14px}
+.mbox .row .btn{flex:1;justify-content:center}
+.tip{font-size:12px;color:var(--sub);background:var(--bg);border-radius:10px;padding:12px;line-height:1.7;margin-top:14px}
+
+/* 底部返回胶囊 */
+
+</style>
+</head>
+<body>
+<div class="homebar"><a href="../index.html">← 返回宝藏基地</a></div>
+<div class="wrap">
+  <header>
+    <h1>📚 可直接添加的已有小说</h1>
+    <div class="sub">内置小说点开就读 · 也能添加你自己的 TXT · 全程纯前端，不用转存、不用后端</div>
+  </header>
+  <div class="bar">
+    <button class="btn add" id="addBtn">＋ 添加本地小说</button>
+    <button class="btn" id="nightBtn">🌙 夜间</button>
+  </div>
+  <div class="sect-title"><span>📖 我的书架</span><span id="cnt"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="tip">
+    <b>给新手的说明：</b>上面的小说是内置示例，直接点开就能读。想加自己的小说，点「＋ 添加本地小说」选一个 TXT 文件即可——会自动识别章节、记住进度、可调字号/夜间、还能把整本保存成 TXT。所有数据只存在你自己浏览器里，不上传任何地方。
+  </div>
+</div>
+
+<!-- 阅读器 -->
+<div class="reader" id="reader">
+  <div class="rtop">
+    <button class="bt" id="rBack">←</button>
+    <div class="tb"><div class="b" id="rBook"></div><div class="c" id="rChap"></div></div>
+    <button class="bt" id="rCat">☰</button>
+    <button class="bt" id="rFontBtn">A+</button>
+    <button class="bt" id="rNight">🌙</button>
+    <button class="bt" id="rSave">💾</button>
+  </div>
+  <div class="rfont" id="rFontBar"><span>字号</span><button id="fMinus">A−</button><span id="fVal">19</span><button id="fPlus">A＋</button><span class="sp"></span><button id="fReset">重置</button></div>
+  <div class="rbody" id="rBody"></div>
+  <div class="rbottom"><button class="nav" id="rPrev">← 上一章</button><span class="pg" id="rProg"></span><button class="nav" id="rNext">下一章 →</button></div>
+</div>
+
+<div class="mask" id="mask"></div>
+<div class="drawer" id="drawer"><div class="h"><span>📑 目录</span><button id="dClose">✕</button></div><div class="lst" id="dList"></div></div>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <h3>添加本地小说</h3>
+    <p>选择一个 TXT 文件，浏览器会自动识别章节并加入书架。文件只在本地处理，不会上传。</p>
+    <label for="fileInput">📂 点击选择 TXT 文件<br><small>支持 UTF-8 / GBK 编码</small></label>
+    <input type="file" id="fileInput" accept=".txt" style="display:none">
+    <div class="row"><button class="btn" id="mCancel">取消</button></div>
+    <div class="tip">⚠️ 手机微信里如果选不到文件，点右上角「···」用浏览器打开再试。太大的书（超过 5MB）可能存不下，建议用内置小说或分卷添加。</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="books-data.js"></script>
+<script>
+/* 纯前端逻辑：书架 + 阅读器 + 添加本地TXT，全部本地存储，无后端 */
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var BUILTIN=window.BUILTIN_BOOKS||[];
+var LS='novelpack_';
+var curBook=null, curIdx=0;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ls(k,d){try{var v=localStorage.getItem(LS+k);return v===null?d:v}catch(e){return d}}
+function setLs(k,v){try{localStorage.setItem(LS+k,v);return true}catch(e){return false}}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},1800)}
+function allBooks(){return getCustom().concat(BUILTIN)}
+function getCustom(){try{return JSON.parse(localStorage.getItem(LS+'custom')||'[]')}catch(e){return[]}}
+function setCustom(a){try{localStorage.setItem(LS+'custom',JSON.stringify(a));return true}catch(e){toast('存储空间不足，这本太大存不下');return false}}
+function getProg(id){try{return Number(JSON.parse(localStorage.getItem(LS+'prog')||'{}')[id])||0}catch(e){return 0}}
+function setProg(id,i){try{var p=JSON.parse(localStorage.getItem(LS+'prog')||'{}');p[id]=i;localStorage.setItem(LS+'prog',JSON.stringify(p))}catch(e){}}
+function getFs(){var n=Number(ls('fs','19'));return n>=14&&n<=30?n:19}
+
+/* 书架 */
+function renderShelf(){
+  var books=allBooks();
+  $('#cnt').textContent=books.length+' 本';
+  var html='';
+  books.forEach(function(b){
+    var p=getProg(b.id), pct=b.chapterCount?Math.round((p+1)/b.chapterCount*100):0;
+    var prog=p>0?('读到 '+(p+1)+'／'+b.chapterCount+' 章 · '+pct+'%'):('共 '+b.chapterCount+' 章 · '+b.charCount+' 字');
+    var custom=!b.source||b.source!=='内置示例';
+    html+='<div class="book'+(custom?' custom':'')+'" data-id="'+esc(b.id)+'">'+
+      (custom?'<button class="del" data-del="'+esc(b.id)+'" title="删除">✕</button>':'')+
+      '<div class="cover">📖</div>'+
+      '<div class="t">'+esc(b.title)+'</div>'+
+      '<div class="a">'+esc(b.author||'佚名')+'</div>'+
+      '<div class="prog">'+prog+'</div></div>';
+  });
+  $('#grid').innerHTML=html||'<div class="empty">书架是空的，点「添加本地小说」试试</div>';
+  Array.prototype.forEach.call($('#grid').querySelectorAll('.book'),function(el){
+    el.onclick=function(e){if(e.target.dataset.del)return;openBook(el.dataset.id)};
+  });
+  Array.prototype.forEach.call($('#grid').querySelectorAll('[data-del]'),function(b){
+    b.onclick=function(e){e.stopPropagation();delBook(b.dataset.del)};
+  });
+}
+function delBook(id){
+  if(!confirm('确定从书架移除这本小说吗？'))return;
+  setCustom(getCustom().filter(function(b){return b.id!==id}));
+  var p=JSON.parse(localStorage.getItem(LS+'prog')||'{}');delete p[id];
+  try{localStorage.setItem(LS+'prog',JSON.stringify(p))}catch(e){}
+  renderShelf();toast('已移除');
+}
+function findBook(id){var a=allBooks();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+
+/* 阅读器 */
+function openBook(id){
+  var b=findBook(id);if(!b)return;
+  curBook=b;curIdx=Math.min(getProg(id),b.chapterCount-1);
+  $('#reader').classList.add('show');
+  applyTheme();applyFs();renderChapter();
+}
+function closeReader(){$('#reader').classList.remove('show');closePanel();renderShelf()}
+function renderChapter(){
+  if(!curBook)return;
+  var ch=curBook.chapters[curIdx];
+  var text=curBook.text.slice(ch.start,ch.end);
+  var paras=text.split(/\n+/).filter(function(x){return x.trim()});
+  var html='<div class="ct">'+esc(ch.title)+'</div>';
+  html+=paras.map(function(p){return '<p>'+esc(p.trim())+'</p>'}).join('');
+  $('#rBody').innerHTML=html;$('#rBody').scrollTop=0;
+  $('#rBook').textContent=curBook.title;
+  $('#rChap').textContent=ch.title;
+  $('#rProg').textContent=(curIdx+1)+' / '+curBook.chapterCount;
+  $('#rPrev').disabled=curIdx<=0;
+  $('#rNext').disabled=curIdx>=curBook.chapterCount-1;
+  setProg(curBook.id,curIdx);applyFs();
+}
+function go(i){if(!curBook||i<0||i>=curBook.chapterCount)return;curIdx=i;renderChapter()}
+function openCatalog(){
+  if(!curBook)return;
+  $('#dList').innerHTML=curBook.chapters.map(function(c,i){
+    return '<div class="it'+(i===curIdx?' on':'')+'" data-i="'+i+'">'+esc(c.title)+'</div>';
+  }).join('');
+  Array.prototype.forEach.call($('#dList').querySelectorAll('.it'),function(el){
+    el.onclick=function(){go(Number(el.dataset.i));closePanel()};
+  });
+  $('#drawer').classList.add('show');$('#mask').classList.add('show');
+}
+function closePanel(){$('#drawer').classList.remove('show');$('#mask').classList.remove('show')}
+function applyFs(){$('#rBody').style.fontSize=getFs()+'px';$('#fVal').textContent=String(getFs())}
+function applyTheme(){var night=ls('night','0')==='1';document.body.classList.toggle('night',night);$('#rNight').textContent=night?'☀️':'🌙';$('#nightBtn').textContent=night?'☀️ 日间':'🌙 夜间'}
+function saveTxt(){
+  if(!curBook)return;
+  var lines=[curBook.title,'作者：'+(curBook.author||'佚名'),''];
+  curBook.chapters.forEach(function(c){lines.push(c.title,'');lines.push(curBook.text.slice(c.start,c.end).trim());lines.push('')});
+  var blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=curBook.title.replace(/[\\/:*?"<>|]/g,'_')+'.txt';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url)},2000);toast('TXT 已保存 ✓');
+}
+
+/* 添加本地小说：FileReader 读取 + 自动切章 */
+function decodeBuf(buf){
+  var bytes=new Uint8Array(buf);
+  if(bytes[0]===0xEF&&bytes[1]===0xBB&&bytes[2]===0xBF)
+    return new TextDecoder('utf-8').decode(buf.slice(3));
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}
+  catch(e){try{return new TextDecoder('gb18030').decode(buf)}catch(e2){return new TextDecoder('utf-8').decode(buf)}}
+}
+function splitChapters(text){
+  var pat=/(?:^|\n)[\u3000 ]*(第[0-9一二三四五六七八九十百千零〇两]+[章节回话篇卷][^\n]{0,30}|番外[^\n]{0,30}|楔子[^\n]{0,30}|序章[^\n]{0,30}|尾声[^\n]{0,30})\s*(?=\n)/g;
+  var marks=[],m;
+  while((m=pat.exec(text))!==null){
+    var title=m[1].replace(/^[\u3000 ]+/,'').trim();
+    var s=m.index+m[0].indexOf(m[1]);
+    var e=s+m[1].length;
+    if(title.length<50)marks.push({s:s,e:e,t:title});
+  }
+  var seen={},uniq=[];
+  marks.forEach(function(x){if(seen[x.t])return;seen[x.t]=1;uniq.push(x)});
+  if(uniq.length<2){
+    var chs=[];
+    for(var i=0;i<text.length;i+=8000)chs.push({title:'第'+(i/8000+1)+'节',start:i,end:Math.min(i+8000,text.length)});
+    return chs;
+  }
+  return uniq.map(function(x,i){return{title:x.t,start:x.e,end:(i+1<uniq.length?uniq[i+1].s:text.length)}}).filter(function(c){return c.end>c.start});
+}
+function handleFile(file){
+  if(!file)return;
+  if(file.size>8*1024*1024){toast('文件超过8MB，太大了，请用内置小说或分卷');return}
+  var fr=new FileReader();
+  fr.onload=function(){
+    var text=decodeBuf(fr.result);
+    var chapters=splitChapters(text);
+    var title=file.name.replace(/\.txt$/i,'').replace(/^\d+-/,'').trim()||'未命名小说';
+    var id='cus_'+Date.now().toString(36);
+    var book={id:id,title:title,author:'本地添加',source:'custom',
+      charCount:text.length,chapterCount:chapters.length,chapters:chapters,text:text};
+    var custom=getCustom();custom.unshift(book);
+    if(setCustom(custom)){
+      $('#modal').classList.remove('show');
+      renderShelf();toast('已添加《'+title.slice(0,10)+'》· '+chapters.length+'章');
+    }
+  };
+  fr.onerror=function(){toast('读取失败，请重试')};
+  fr.readAsArrayBuffer(file);
+}
+
+/* 事件 */
+$('#addBtn').onclick=function(){$('#modal').classList.add('show')};
+$('#mCancel').onclick=function(){$('#modal').classList.remove('show')};
+$('#modal').onclick=function(e){if(e.target===this)this.classList.remove('show')};
+$('#fileInput').onchange=function(e){handleFile(e.target.files[0]);e.target.value=''};
+$('#nightBtn').onclick=function(){setLs('night',ls('night','0')==='1'?'0':'1');applyTheme()};
+$('#rBack').onclick=closeReader;
+$('#rCat').onclick=openCatalog;
+$('#dClose').onclick=closePanel;
+$('#mask').onclick=closePanel;
+$('#rNight').onclick=function(){setLs('night',ls('night','0')==='1'?'0':'1');applyTheme()};
+$('#rFontBtn').onclick=function(){$('#rFontBar').classList.toggle('show')};
+$('#fMinus').onclick=function(){setLs('fs',String(Math.max(14,getFs()-1)));applyFs()};
+$('#fPlus').onclick=function(){setLs('fs',String(Math.min(30,getFs()+1)));applyFs()};
+$('#fReset').onclick=function(){setLs('fs','19');applyFs()};
+$('#rPrev').onclick=function(){go(curIdx-1)};
+$('#rNext').onclick=function(){go(curIdx+1)};
+$('#rSave').onclick=saveTxt;
+document.addEventListener('keydown',function(e){
+  if(!$('#reader').classList.contains('show'))return;
+  if(e.key==='ArrowLeft')go(curIdx-1);
+  else if(e.key==='ArrowRight')go(curIdx+1);
+  else if(e.key==='Escape')closePanel();
+});
+applyTheme();renderShelf();
+})();
+</script>
+</body>
+</html>
