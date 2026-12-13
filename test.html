@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>泡泡的宝藏基地 · 好资源一站收齐</title>
+<style>
+:root{
+  --bg:#fff5f8;--bg2:#ffeaf2;--card:rgba(255,255,255,.72);--card-hov:rgba(255,255,255,.96);
+  --txt:#4a3040;--sub:#a07d8f;--line:rgba(240,170,200,.35);
+  --c1:#ff7eb6;--c2:#ff9ec4;--c3:#ff8fb8;--c4:#ffc09a;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  background:var(--bg);color:var(--txt);min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.6;overflow-x:hidden;position:relative;
+}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(120px);z-index:-1;pointer-events:none}
+body::before{width:520px;height:520px;background:rgba(255,158,196,.28);top:-180px;left:-120px}
+body::after{width:560px;height:560px;background:rgba(255,183,209,.24);bottom:-220px;right:-160px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:18px;gap:8px}
+.badge{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card)}
+.badge i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c3);margin-right:7px;box-shadow:0 0 0 3px rgba(55,201,163,.15)}
+.testbadge{font-size:11px;font-weight:700;color:#c08030;background:#fff1d9;border:1px solid #f0d8a8;border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+.hero{text-align:center;padding:42px 0 26px}
+.logo{width:74px;height:74px;margin:0 auto 20px;border-radius:22px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  display:flex;align-items:center;justify-content:center;font-size:38px;
+  box-shadow:0 10px 40px rgba(255,140,190,.4)}
+.hero h1{font-size:32px;font-weight:800;letter-spacing:-.5px}
+.hero h1 span{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .desc{color:var(--sub);font-size:14.5px;margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.9}
+
+.rsec{margin:14px 0 6px}
+.rhead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px;font-size:12.5px;color:var(--sub)}
+.rhead b{color:var(--c1);font-size:14px;font-weight:800;margin:0 2px}
+.rlist{display:flex;flex-direction:column;gap:12px}
+.rcard{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:16px;padding:15px 15px 13px;box-shadow:0 3px 14px rgba(233,163,196,.1)}
+.rcard .rtop{display:flex;align-items:flex-start;gap:10px}
+.rcard .rtitle{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.62;word-break:break-word}
+.rcard .rtags{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;flex:0 0 auto;max-width:104px}
+.rtag{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.rtag.cat{background:#ffe0ef;color:#d4548f}
+.rtag.bd{background:#fff1d9;color:#c08030}
+.rtag.qk{background:#e2f0ff;color:#3b7fc4}
+.rvalid{display:inline-block;margin-top:9px;font-size:10.5px;font-weight:700;color:#3a9d70;background:#e2f7ec;border-radius:6px;padding:2px 8px}
+.rlinks{margin-top:11px;display:flex;flex-direction:column;gap:8px}
+.rlink{display:flex;align-items:center;gap:7px;background:#fdf2f7;border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.rurl{flex:1;min-width:0;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,Consolas,monospace;filter:blur(3.5px);user-select:none}
+.rurl.unlocked{filter:none;user-select:auto}
+.rpass{font-size:11px;font-weight:800;color:#c9548b;background:#ffe6f1;border-radius:6px;padding:2px 7px;white-space:nowrap;flex:0 0 auto}
+.rbtn{font-size:12px;font-weight:700;border-radius:8px;padding:6px 11px;border:none;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;flex:0 0 auto;font-family:inherit}
+.rbtn.copy{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.rbtn.copy:active{opacity:.85}
+.rbtn.open{background:#fff;border:1px solid var(--line);color:var(--txt)}
+
+.tips{margin:24px 0 4px;padding:17px 18px;border-radius:16px;
+  background:linear-gradient(135deg,#fff0f6,#ffeaf3);border:1px solid rgba(255,180,212,.55);
+  font-size:13.5px;line-height:1.85;color:#8a5a72;box-shadow:0 3px 14px rgba(233,163,196,.1);}
+.tips b{font-weight:800;color:#d4548f}
+.foot{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 44px;line-height:1.9;border-top:1px solid var(--line);margin-top:30px}
+.foot b{color:var(--txt)}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(12px);background:rgba(74,48,64,.93);color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 密码弹窗（软门） */
+.pmask{position:fixed;inset:0;background:rgba(74,48,64,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+.pmask.show{display:flex}
+.pbox{width:100%;max-width:340px;background:#fff;border-radius:22px;padding:26px 22px 22px;box-shadow:0 20px 60px rgba(120,60,90,.3);text-align:center;animation:pop .22s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.pbox .plock{font-size:34px;margin-bottom:10px}
+.pbox h3{font-size:17px;font-weight:800;color:var(--txt);margin-bottom:6px}
+.pbox p{font-size:12.5px;color:var(--sub);margin-bottom:16px;line-height:1.7}
+.pbox input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;text-align:center;outline:none;font-family:inherit;color:var(--txt);letter-spacing:1px}
+.pbox input:focus{border-color:var(--c1)}
+.pbox .pbtn{width:100%;margin-top:12px;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));cursor:pointer;font-family:inherit}
+.pbox .pbtn:active{opacity:.88}
+.pbox .pcancel{margin-top:10px;font-size:12.5px;color:var(--sub);background:none;border:none;cursor:pointer;font-family:inherit}
+.perr{color:#e0557f;font-size:12px;margin-top:10px;min-height:16px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="badge"><i></i>全站纯前端 · 无需登录</span>
+    <span class="testbadge">🧪 密码门测试页</span>
+  </div>
+
+  <div class="hero">
+    <div class="logo">🫧</div>
+    <h1>泡泡的<span>宝藏基地</span></h1>
+    <p class="desc">这里是泡泡整理的资源大合集呀 都是无偿分享哦 整理不易 资源不二传哦 有想要的资源可以私信泡泡添加上去！<br>谢谢宝宝们的支持和喜欢❤️</p>
+  </div>
+
+  <div class="rsec">
+    <div class="rhead">
+      <span>共 <b id="rCount">0</b> 条资源</span>
+      <span>点「复制」拿链接</span>
+    </div>
+    <div class="rlist" id="rList"></div>
+  </div>
+
+  <div class="tips">
+    <b>使用小贴士：</b>资源失效了换一条就打开，可能没办法及时补，转存时登录<b>你自己</b>的网盘账号，把资源下载到网盘，再跳转到“解压专家”app打开就不用钱，本站不收集任何信息，纯静态页面，放心使用～
+  </div>
+
+  <div class="foot">
+    <b>泡泡的宝藏基地</b> · 用爱整理，免费分享<br>
+    资源均来自网络公开分享，仅供个人学习交流，请支持正版
+  </div>
+</div>
+
+<!-- 密码软门弹窗 -->
+<div class="pmask" id="pmask">
+  <div class="pbox">
+    <div class="plock">🔒</div>
+    <h3>本周暗号</h3>
+    <p>输入泡泡给的每周暗号<br>即可查看资源链接</p>
+    <input type="password" id="pinput" placeholder="请输入暗号" autocomplete="off" inputmode="text">
+    <div class="perr" id="perr"></div>
+    <button class="pbtn" id="pok">解锁</button>
+    <button class="pcancel" id="pcancel">取消</button>
+  </div>
+</div>
+
+<script>
+/* ===== 数据：6条真实资源 ===== */
+var ROWS = [
+ {title:"1、三皇子镇魂铃重修 2、锦衣偏宠银链 3、苏茵训狗 4、世子锁欢二创 5、楚木交枝心动入怀二创 6、掌中风月1-2 7、高冷千金的贴身高手1",cat:"漫剧",provider:"百度网盘",url:"https://pan.baidu.com/s/1PMKK8fXGQgISzp-GRVxT4g?pwd=3v6v",passcode:"3v6v",permanent:"是"},
+ {title:"AI漫剧《棠棠沁梦》正片超点更新至第10集 ‼️ （正确版 😌 ） ➕ 4个番外 🍚 （番123 🈴 番1 🈚🌫️ ）",cat:"漫剧",provider:"百度网盘",url:"https://pan.baidu.com/s/1eHQHisCvCrVHpEFHlmWCuA?pwd=pma5",passcode:"pma5",permanent:"是"},
+ {title:"《丝染君心》客栈番外来啦 ❗ 正片1-26集 ➕ 解蛊番外 ➕ 寒玉余温 ➕ 客栈番外",cat:"漫剧",provider:"百度网盘",url:"https://pan.baidu.com/s/1wa1yQR3IptoRPQxGElJHPQ?pwd=wysh",passcode:"wysh",permanent:"是"},
+ {title:"《侵舟》+《覆舟》更第二季21",cat:"漫剧",provider:"夸克网盘",url:"https://pan.quark.cn/s/08eda9df50f8",passcode:"",permanent:""},
+ {title:"《兽王掌心宝》1-400集 🆕 全网最全RF番外18个！",cat:"漫剧",provider:"百度网盘",url:"https://pan.baidu.com/s/1CeYRJtkss4SYoWm3NcWsbQ?pwd=9sb7",passcode:"9sb7",permanent:"是"},
+ {title:"《侵舟》+《覆舟》更第二季21",cat:"漫剧",provider:"百度网盘",url:"https://pan.baidu.com/s/1Ofl9NGDAFmEyzIC2Lh5HRA?pwd=bt5t",passcode:"bt5t",permanent:"是"}
+];
+
+/* ===== 每周暗号：每周五自动换 =====
+   规则（只有泡泡知道）："pp" + 本周五的月日（MMDD）
+   例：本周五是12月18日 → pp1218
+   下面用运行时计算，源码里不写死明文 */
+function pad(n){return n<10?'0'+n:''+n}
+function thisFriday(){
+  var d=new Date();
+  var day=d.getDay();            /* 0=周日,5=周五 */
+  var diff=(day-5+7)%7;          /* 距离最近过去的周五 */
+  d.setDate(d.getDate()-diff);
+  return d;
+}
+function expectedPass(){
+  var f=thisFriday();
+  return 'pp'+pad(f.getMonth()+1)+pad(f.getDate());
+}
+
+/* ===== 解锁状态（本次会话记住）===== */
+var UNLOCK_KEY='pp_unlock_'+expectedPass();
+function isUnlocked(){try{return sessionStorage.getItem(UNLOCK_KEY)==='1'}catch(e){return window.__unlocked===true}}
+function setUnlocked(){try{sessionStorage.setItem(UNLOCK_KEY,'1')}catch(e){window.__unlocked=true}}
+
+var toastEl=null,toastT=null;
+function toast(msg){
+  if(!toastEl){toastEl=document.createElement('div');toastEl.className='toast';document.body.appendChild(toastEl)}
+  toastEl.textContent=msg;toastEl.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},1600);
+}
+function fallbackCopy(txt){
+  var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('已复制 ✓')}catch(e){toast('复制失败，请长按手动复制')}
+  document.body.removeChild(ta);
+}
+function copyText(txt){
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(function(){toast('已复制 ✓')}).catch(function(){fallbackCopy(txt)});
+  }else fallbackCopy(txt);
+}
+function escv(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function provTag(p){var cls=p==='百度网盘'?'bd':(p==='夸克网盘'?'qk':'');return '<span class="rtag '+cls+'">'+escv(p)+'</span>'}
+
+/* ===== 渲染 ===== */
+function render(){
+  var box=document.getElementById('rList');
+  document.getElementById('rCount').textContent=ROWS.length;
+  box.innerHTML=ROWS.map(function(r,i){
+    var full=r.passcode?r.url+'\n提取码：'+r.passcode:r.url;
+    var pc=r.passcode?'<span class="rpass">码 '+escv(r.passcode)+'</span>':'';
+    return '<div class="rcard"><div class="rtop">'
+      +'<div class="rtitle">'+escv(r.title)+'</div>'
+      +'<div class="rtags"><span class="rtag cat">'+escv(r.cat)+'</span>'+provTag(r.provider)+'</div>'
+      +'</div>'
+      +(r.permanent?'<span class="rvalid">永久有效</span>':'')
+      +'<div class="rlinks"><div class="rlink">'
+      +'<span class="rurl" data-i="'+i+'">'+escv(r.url)+'</span>'+pc
+      +'<button class="rbtn copy" data-i="'+i+'" data-txt="'+escv(full)+'">复制</button>'
+      +'<a class="rbtn open" data-i="'+i+'" href="'+escv(r.url)+'" target="_blank" rel="noopener">打开</a>'
+      +'</div></div></div>';
+  }).join('');
+
+  box.querySelectorAll('.rbtn.copy').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      var txt=b.dataset.txt, idx=b.dataset.i;
+      gate(function(){ copyText(txt); revealUrl(idx); });
+    });
+  });
+  box.querySelectorAll('.rbtn.open').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(!isUnlocked()){
+        e.preventDefault();
+        var href=a.getAttribute('href'), idx=a.dataset.i;
+        gate(function(){ revealUrl(idx); window.open(href,'_blank'); });
+      }
+    });
+  });
+  if(isUnlocked()){ box.querySelectorAll('.rurl').forEach(function(u){u.classList.add('unlocked')}); }
+}
+
+function revealUrl(idx){
+  var u=document.querySelector('.rurl[data-i="'+idx+'"]');
+  if(u)u.classList.add('unlocked');
+}
+
+/* ===== 密码软门 ===== */
+var pendingAction=null;
+var mask=document.getElementById('pmask');
+var input=document.getElementById('pinput');
+var err=document.getElementById('perr');
+
+function gate(action){
+  if(isUnlocked()){action();return}
+  pendingAction=action;
+  err.textContent='';
+  input.value='';
+  mask.classList.add('show');
+  setTimeout(function(){input.focus()},150);
+}
+function closeMask(){mask.classList.remove('show');pendingAction=null}
+document.getElementById('pcancel').addEventListener('click',closeMask);
+mask.addEventListener('click',function(e){if(e.target===mask)closeMask()});
+document.getElementById('pok').addEventListener('click',tryUnlock);
+input.addEventListener('keydown',function(e){if(e.key==='Enter')tryUnlock()});
+function tryUnlock(){
+  var v=input.value.trim().toLowerCase();
+  if(!v){err.textContent='请输入暗号';return}
+  if(v===expectedPass()){
+    setUnlocked();
+    document.querySelectorAll('.rurl').forEach(function(u){u.classList.add('unlocked')});
+    var act=pendingAction;closeMask();
+    toast('解锁成功 ✓');
+    if(act)setTimeout(act,120);
+  }else{
+    err.textContent='暗号不对哦，去找泡泡要这周的～';
+    input.value='';input.focus();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
